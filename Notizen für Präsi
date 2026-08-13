@@ -1,0 +1,23 @@
+todo:
+
+-zeit einstellen beim ventilator (der vorherige payload wird überprüft mit schwellwert 25 Grad, bei 20 wieder aus)
+-kritische nachricht
+-delay nachrichten
+
+-Aussicht:
+-Box für Medikamente
+-Mindestlaufzeit Ventilator
+-Übersicht wie oft der Ventilator angegamngen ist bei Grafana und wie lange der an war
+-Telegram Benachtrichtigungen von User:innen einstellbar
+
+
+-Learning:
+in Präsi und Doku einbauen
+-Hardware
+-Grafana mal angewendet
+
+
+
+
+
+
