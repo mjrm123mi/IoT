@@ -2,13 +2,15 @@ import dht
 from machine import Pin
 import ujson
 
+#Idee: Medizinschrank Kühlung geht ab 25 Grad an um eigene Medikamente zu kühlen. Bei weniger als 20 Grad geht der Ventilator wieder aus.
 
 sensor = dht.DHT22(Pin(4))
 
 ventilator = Pin(16, Pin.OUT)
 
 RELAY_PIN = 16 
-THRESHOLD = 27
+THRESHOLD_MAX = 27.0
+THRESHOLD_MIN = 20.0
 
 relay = Pin(RELAY_PIN, Pin.OUT)
 relay.value(1) 
@@ -41,9 +43,15 @@ while True:
                 "humidity": sensor.humidity(),
             })
             
-            if sensor.temperature()> THRESHOLD:
-                relay.value(0)
-            else: relay.value(1)
+            if sensor.temperature()<= THRESHOLD_MAX and sensor.temperature() >= THRESHOLD_MIN:
+                relay.value(1)
+                #time.sleep(60)
+                print("max")
+            elif sensor.temperature() < THRESHOLD_MIN:
+                relay.value(1)
+            else: relay.value(0)
+            #print("mitte")
+            #time.sleep(60)
             
             client.publish(topic_pub, payload)
             print("Gesendet:", payload)
