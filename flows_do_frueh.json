@@ -1,0 +1,449 @@
+[
+    {
+        "id": "2c14cd11d3a5f950",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7d2581918af815ba",
+        "type": "mqtt in",
+        "z": "2c14cd11d3a5f950",
+        "name": "",
+        "topic": "f4/bis/random_username",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "5fbbe1e959e9c9b4",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 270,
+        "y": 320,
+        "wires": [
+            [
+                "0aa368c72e9ddc7d",
+                "f3466d931cb6bd50"
+            ]
+        ]
+    },
+    {
+        "id": "0aa368c72e9ddc7d",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "5b0d531a2fa4ceda",
+        "type": "inject",
+        "z": "2c14cd11d3a5f950",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 400,
+        "y": 500,
+        "wires": [
+            [
+                "0aa368c72e9ddc7d"
+            ]
+        ]
+    },
+    {
+        "id": "6a812201fb518c38",
+        "type": "influxdb out",
+        "z": "2c14cd11d3a5f950",
+        "influxdb": "b73f0d06916f3665",
+        "name": "",
+        "measurement": "sensor_data",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "htw",
+        "bucket": "random_username",
+        "x": 970,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "f3466d931cb6bd50",
+        "type": "json",
+        "z": "2c14cd11d3a5f950",
+        "name": "",
+        "property": "payload",
+        "action": "obj",
+        "pretty": false,
+        "x": 610,
+        "y": 260,
+        "wires": [
+            [
+                "87533c59d55f1ae3",
+                "6a812201fb518c38",
+                "ba1821dff8eb23c0"
+            ]
+        ]
+    },
+    {
+        "id": "87533c59d55f1ae3",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "ba1821dff8eb23c0",
+        "type": "switch",
+        "z": "2c14cd11d3a5f950",
+        "name": "Temperatur Prüfung",
+        "property": "payload.temperature",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gte",
+                "v": "27",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 780,
+        "y": 140,
+        "wires": [
+            [
+                "653b87723978c38b",
+                "ec3672921faece9f"
+            ]
+        ]
+    },
+    {
+        "id": "6c7ee7c2b9aff5a7",
+        "type": "change",
+        "z": "2c14cd11d3a5f950",
+        "name": "Nachricht für Bot formulieren",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "\"WARNUNG: Temperatur bei \" & msg.payload.temperature & \" Grad Celsius - Lüfter aktiviert \"",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1440,
+        "y": 120,
+        "wires": [
+            [
+                "6ebfcfdbcfbef9d2"
+            ]
+        ]
+    },
+    {
+        "id": "821cb0de8f279a3a",
+        "type": "telegram sender",
+        "z": "2c14cd11d3a5f950",
+        "name": "Bot",
+        "bot": "a72d7629ce94f0d5",
+        "haserroroutput": true,
+        "outputs": 2,
+        "x": 1470,
+        "y": 200,
+        "wires": [
+            [
+                "3dc025b9977e5d6b"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "653b87723978c38b",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "6ebfcfdbcfbef9d2",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1360,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "c3c1e5f4e267e6e0",
+        "type": "inject",
+        "z": "2c14cd11d3a5f950",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "test",
+        "payloadType": "str",
+        "x": 710,
+        "y": 520,
+        "wires": [
+            [
+                "2e499d1b5eb2647b",
+                "ce7865ce399e3e09"
+            ]
+        ]
+    },
+    {
+        "id": "2e499d1b5eb2647b",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1080,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "ce7865ce399e3e09",
+        "type": "function",
+        "z": "2c14cd11d3a5f950",
+        "name": "test",
+        "func": "let payload = {chatId: 7785645768,\ntype: \"message\",\ncontent: \"test\"};\nreturn {payload};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1230,
+        "y": 400,
+        "wires": [
+            [
+                "595d5adb4a6a9e44"
+            ]
+        ]
+    },
+    {
+        "id": "3dc025b9977e5d6b",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1560,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "595d5adb4a6a9e44",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1460,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "ec3672921faece9f",
+        "type": "function",
+        "z": "2c14cd11d3a5f950",
+        "name": "Nachricht für Bot",
+        "func": "var text = \"Achtung! Temperatur ist aktuell: \" \n+ msg.payload.temperature\nlet payload = { chatId: -5365195450,\ntype: \"message\",\ncontent: text};\nreturn {payload};",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1130,
+        "y": 120,
+        "wires": [
+            [
+                "868953fed3156a9c"
+            ]
+        ]
+    },
+    {
+        "id": "868953fed3156a9c",
+        "type": "debug",
+        "z": "2c14cd11d3a5f950",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1300,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "5fbbe1e959e9c9b4",
+        "type": "mqtt-broker",
+        "name": "HTW Broker",
+        "broker": "broker.f4.htw-berlin.de",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b73f0d06916f3665",
+        "type": "influxdb",
+        "hostname": "http://bis.f4.htw-berlin.de",
+        "port": 8086,
+        "protocol": "http",
+        "database": "random_username",
+        "name": "Influx",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://bis.f4.htw-berlin.de:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "a72d7629ce94f0d5",
+        "type": "telegram bot",
+        "botname": "TemperatureSensorAlertBot",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
+    },
+    {
+        "id": "04b060a1818bf083",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-influxdb": "0.7.0",
+            "node-red-contrib-telegrambot": "19.0.0"
+        }
+    }
+]
