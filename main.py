@@ -46,7 +46,7 @@ while True:
             if sensor.temperature()<= THRESHOLD_MAX and sensor.temperature() >= THRESHOLD_MIN:
                 relay.value(1)
                 #time.sleep(60)
-                print("max")
+                #print("max")
             elif sensor.temperature() < THRESHOLD_MIN:
                 relay.value(1)
             else: relay.value(0)
